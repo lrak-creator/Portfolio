@@ -7,6 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    var t = null;
+    try{ t = localStorage.getItem('theme'); }catch(e){}
+    if(!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ t = 'dark'; }
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+  })();
+</script>
 <style>
   :root{
     --bg: #F4F5F7;
@@ -17,8 +25,26 @@
     --accent: #2C5AA0;
     --accent-soft: #E7EEF7;
     --gold: #B8863F;
+    --nav-bg: rgba(244,245,247,0.92);
+    --on-ink: #FFFFFF;
+    --danger: #B23A3A;
     --radius: 3px;
     --maxw: 1080px;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"]{
+    --bg: #0E1220;
+    --surface: #161B2E;
+    --ink: #E8EBF4;
+    --ink-soft: #9AA3BC;
+    --line: #262D45;
+    --accent: #6FA0E8;
+    --accent-soft: #1B2640;
+    --gold: #D4A25A;
+    --nav-bg: rgba(14,18,32,0.92);
+    --on-ink: #0E1220;
+    --danger: #E58B8B;
+    color-scheme: dark;
   }
 
   *{box-sizing:border-box;}
@@ -55,7 +81,7 @@
   /* ---------- Nav ---------- */
   nav{
     position:sticky; top:0; z-index:50;
-    background:rgba(244,245,247,0.92);
+    background:var(--nav-bg);
     backdrop-filter:blur(6px);
     border-bottom:1px solid transparent;
     box-shadow:0 1px 0 var(--bg);
@@ -101,10 +127,213 @@
   }
   .nav-links a:hover, .nav-links a:focus-visible{color:var(--ink); border-color:var(--accent);}
 
-  a:focus-visible, button:focus-visible{
+  a:focus-visible, button:focus-visible, .tag[role="button"]:focus-visible{
     outline:2px solid var(--accent);
     outline-offset:3px;
   }
+
+  /* ---------- Interactive additions ---------- */
+  .nav-right{display:flex; align-items:center; gap:28px;}
+  .nav-links a.active{color:var(--ink); border-color:var(--accent);}
+  .icon-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:6px 11px;
+    cursor:pointer;
+    transition:color 0.15s ease, border-color 0.15s ease;
+  }
+  .icon-btn:hover{color:var(--accent); border-color:var(--accent);}
+  .menu-btn{display:none;}
+  .scroll-progress{
+    position:absolute; left:0; bottom:-1px;
+    height:2px; width:100%;
+    background:var(--accent);
+    transform:scaleX(0);
+    transform-origin:left;
+  }
+
+  /* Experience accordion */
+  .section-tools{display:flex; align-items:center; gap:16px;}
+  .tl-role{position:relative;}
+  .tl-toggle{
+    margin-left:auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:3px 10px;
+    cursor:pointer;
+    transition:color 0.15s ease, border-color 0.15s ease;
+  }
+  .tl-toggle:hover{color:var(--accent); border-color:var(--accent);}
+  .duties-wrap{
+    display:grid;
+    grid-template-rows:1fr;
+    transition:grid-template-rows 0.3s ease, margin 0.3s ease;
+    margin-bottom:12px;
+  }
+  .tl-item .duties-wrap > ul.duties{overflow:hidden; min-height:0; margin:0; max-width:64ch; padding-left:18px; color:var(--ink-soft);}
+  #filterBar{scroll-margin-top:96px;}
+  .tl-item.collapsed .duties-wrap{grid-template-rows:0fr; margin-bottom:0;}
+
+  /* Project filters */
+  .filter-bar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:6px 12px;
+    cursor:pointer;
+    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .chip:hover{color:var(--accent); border-color:var(--accent);}
+  .chip.is-active{background:var(--ink); border-color:var(--ink); color:var(--on-ink);}
+  .filter-count{font-size:0.84rem; color:var(--ink-soft); margin-bottom:20px;}
+  .project-card.is-hidden{display:none;}
+  .project-card .tag[role="button"]{cursor:pointer; transition:background 0.15s ease, color 0.15s ease;}
+  .project-card .tag[role="button"]:hover{background:var(--accent); color:var(--on-ink);}
+  .project-card .tag.is-match{background:var(--accent); color:var(--on-ink);}
+
+  /* Copy email */
+  .contact-list li.has-copy{display:flex; align-items:center; gap:12px;}
+  .contact-list li.has-copy a{flex:1;}
+  .copy-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--ink-soft);
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:5px 11px;
+    cursor:pointer;
+    min-width:74px;
+    transition:color 0.15s ease, border-color 0.15s ease;
+  }
+  .copy-btn:hover, .copy-btn.is-done{color:var(--accent); border-color:var(--accent);}
+
+  /* Hero stats */
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+    margin-top:56px; max-width:640px;
+    opacity:0; animation:fadeRise 0.6s ease-out 0.5s forwards;
+  }
+  .hero-stats > div{background:var(--surface); padding:16px 18px;}
+  .hero-stats .num{
+    display:block; font-family:'Space Grotesk', sans-serif; font-size:1.6rem; font-weight:600;
+    color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums;
+  }
+  .hero-stats .lbl{display:block; font-size:0.76rem; color:var(--ink-soft); margin-top:6px;}
+
+  /* Project card spotlight */
+  .project-card{position:relative;}
+  .project-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%);
+    opacity:0; transition:opacity 0.25s ease;
+  }
+  .project-card:hover::before{opacity:1;}
+  .project-card.is-flash{box-shadow:0 0 0 2px var(--accent);}
+
+  /* Command palette */
+  .palette-btn .kbd, .kbd{
+    font-size:0.7rem; border:1px solid var(--line); border-radius:3px;
+    padding:1px 6px; margin-left:6px; color:var(--ink-soft);
+  }
+  .menu-only{display:none;}
+  .palette-overlay{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(18,23,43,0.45);
+    display:flex; justify-content:center; align-items:flex-start;
+    padding:12vh 16px 0;
+  }
+  .palette-overlay[hidden]{display:none;}
+  .palette{
+    width:100%; max-width:560px; background:var(--surface);
+    border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 18px 50px rgba(18,23,43,0.25); overflow:hidden;
+  }
+  .palette input{
+    width:100%; border:none; border-bottom:1px solid var(--line); background:transparent;
+    color:var(--ink); font:inherit; font-size:1rem; padding:16px 18px; outline:none;
+  }
+  .palette input::placeholder{color:var(--ink-soft);}
+  #paletteList{list-style:none; margin:0; padding:6px; max-height:min(52vh, 380px); overflow-y:auto;}
+  .pal-item{
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+    padding:10px 12px; border-radius:var(--radius); cursor:pointer;
+    font-size:0.92rem; color:var(--ink);
+  }
+  .pal-item.is-active{background:var(--accent-soft); color:var(--accent);}
+  .pal-group{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft); flex-shrink:0;}
+  .pal-empty{padding:18px 12px; color:var(--ink-soft); font-size:0.9rem;}
+  .palette-foot{
+    border-top:1px solid var(--line); padding:9px 14px;
+    font-size:0.72rem; color:var(--ink-soft);
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed; left:50%; bottom:28px; z-index:120;
+    transform:translate(-50%, 12px);
+    background:var(--ink); color:var(--on-ink);
+    padding:10px 16px; border-radius:var(--radius); font-size:0.86rem;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.is-shown{opacity:1; transform:translate(-50%, 0);}
+
+  /* Contact form */
+  .contact-inner .local-time{margin:18px 0 0; font-size:0.8rem; max-width:none;}
+  .contact-form{background:var(--surface); border:1px solid var(--line); padding:24px;}
+  .cf-label{display:block; font-size:0.82rem; color:var(--ink-soft); margin-bottom:8px;}
+  .cf-topics{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .topic{position:relative;}
+  .topic input{position:absolute; opacity:0; pointer-events:none;}
+  .topic span{
+    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    color:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:6px 12px; cursor:pointer;
+    transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .topic span:hover{color:var(--accent); border-color:var(--accent);}
+  .topic input:checked + span{background:var(--ink); border-color:var(--ink); color:var(--on-ink);}
+  .topic input:focus-visible + span{outline:2px solid var(--accent); outline-offset:3px;}
+  .cf-field{margin-bottom:16px;}
+  .cf-field input, .cf-field textarea{
+    width:100%; font:inherit; font-size:0.95rem; color:var(--ink); background:var(--bg);
+    border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px; resize:vertical;
+  }
+  .cf-field input:focus-visible, .cf-field textarea:focus-visible{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+  .cf-field input[aria-invalid="true"], .cf-field textarea[aria-invalid="true"]{border-color:var(--danger);}
+  .cf-meta{display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  .cf-meta .mono{font-size:0.76rem; color:var(--ink-soft);}
+  .contact-form .cf-note{font-size:0.82rem; color:var(--ink-soft); margin:14px 0 0; max-width:none;}
+  .contact-form .cf-note.error{color:var(--danger);}
+
+  /* Back to top */
+  .to-top{
+    position:fixed; right:22px; bottom:22px; z-index:40;
+    width:40px; height:40px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:1rem;
+    color:var(--ink); background:var(--surface);
+    border:1px solid var(--line); border-radius:var(--radius);
+    cursor:pointer;
+    opacity:0; pointer-events:none; transform:translateY(8px);
+    transition:opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .to-top.is-shown{opacity:1; pointer-events:auto; transform:translateY(0);}
+  .to-top:hover{color:var(--accent); border-color:var(--accent);}
 
   /* ---------- Hero ---------- */
   .hero{padding:96px 0 104px;}
@@ -154,7 +383,7 @@
     cursor:pointer;
     transition:transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
   }
-  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary{background:var(--ink); color:var(--on-ink);}
   .btn-primary:hover{background:var(--accent);}
   .btn-ghost{border-color:var(--line); background:transparent; color:var(--ink);}
   .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
@@ -349,10 +578,26 @@
     .skills-grid{grid-template-columns:repeat(2, 1fr);}
     .project-grid{grid-template-columns:1fr;}
     .contact-inner{grid-template-columns:1fr;}
-    .nav-links{display:none;}
     .tl-item, .edu-item{grid-template-columns:1fr; gap:8px;}
+    .nav-right{gap:10px;}
+    .menu-btn{display:inline-block;}
+    .nav-links{
+      display:none;
+      position:absolute; top:64px; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--surface);
+      border-bottom:1px solid var(--line);
+      padding:6px 28px 14px;
+    }
+    .nav-links.open{display:flex;}
+    .palette-btn{display:none;}
+    .menu-only{display:block;}
+    .nav-links .menu-only button{background:none; border:none; font:inherit; font-size:0.92rem; color:var(--ink-soft); padding:12px 0; text-align:left; width:100%; cursor:pointer;}
+    .nav-links a{display:block; padding:12px 0; border-bottom:1px solid var(--line);}
+    .nav-links li:last-child a{border-bottom:none;}
   }
   @media (max-width: 560px){
+    .hero-stats{grid-template-columns:repeat(2, minmax(0,1fr));}
     .skills-grid{grid-template-columns:1fr;}
   }
 </style>
@@ -362,14 +607,21 @@
 <nav>
   <div class="wrap">
     <a href="#top" class="brand">Karl Louie Tuazon<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="menu-only"><button type="button" id="paletteBtnMobile">Search…</button></li>
+      </ul>
+      <button class="icon-btn palette-btn" id="paletteBtn" type="button" aria-haspopup="dialog">Search<span class="kbd mono" id="paletteKey">Ctrl K</span></button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme">Dark</button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    </div>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </nav>
 
 <header class="hero" id="top">
@@ -381,6 +633,12 @@
       <div class="cta-row">
         <a href="#projects" class="btn btn-primary">View projects</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div><span class="num" data-target="4" data-suffix="+">4+</span><span class="lbl">years of experience</span></div>
+        <div><span class="num" data-target="4">4</span><span class="lbl">roles</span></div>
+        <div><span class="num" data-target="6">6</span><span class="lbl">projects built</span></div>
+        <div><span class="num" data-target="19">19</span><span class="lbl">technologies</span></div>
       </div>
     </div>
   </div>
@@ -467,7 +725,10 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Experience</h2>
-      <span class="section-num mono">03</span>
+      <div class="section-tools">
+        <button class="icon-btn" id="toggleAllExp" type="button">Expand all</button>
+        <span class="section-num mono">03</span>
+      </div>
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
@@ -557,6 +818,8 @@
       <h2>Selected projects</h2>
       <span class="section-num mono">04</span>
     </div>
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by technology"></div>
+    <p class="filter-count" id="filterCount" aria-live="polite"></p>
     <div class="project-grid">
       <div class="project-card reveal">
         <span class="p-num">01</span>
@@ -567,7 +830,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">RxJS</span><span class="tag">.NET Web API</span><span class="tag">SQL Server</span>
         </div>
-        <a href="https://bespoke-selkie-5dc14e.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="#" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card reveal">
         <span class="p-num">02</span>
@@ -578,7 +841,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">MediatR</span><span class="tag">SQL Server</span>
         </div>
-        <a href="https://deft-cranachan-fbabc4.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="#" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card reveal">
         <span class="p-num">03</span>
@@ -589,7 +852,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">MediatR</span><span class="tag">Hangfire</span><span class="tag">SQL Server</span>
         </div>
-        <a href="https://taupe-liger-811ea8.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="hr-payroll-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card reveal">
         <span class="p-num">04</span>
@@ -600,7 +863,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">JWT</span><span class="tag">Redis</span><span class="tag">SQL Server</span>
         </div>
-        <a href="https://resilient-salamander-b09d35.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="crm-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card reveal">
         <span class="p-num">05</span>
@@ -611,7 +874,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">SignalR</span><span class="tag">Kafka</span><span class="tag">SQL Server</span><span class="tag">Redis</span>
         </div>
-        <a href="https://zingy-narwhal-f95bb3.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="logistics-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
       <div class="project-card reveal">
         <span class="p-num">06</span>
@@ -622,7 +885,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">JWT</span><span class="tag">MediatR</span><span class="tag">Redis</span><span class="tag">SQL Server</span>
         </div>
-        <a href="https://exquisite-squirrel-251def.netlify.app/" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <a href="banking-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -648,34 +911,116 @@
   <div class="wrap contact-inner">
     <div>
       <h2>Let's work together.</h2>
-      <p>Open to backend and full-stack .NET roles, or a conversation about a system you're trying to untangle. Reach out through either of these.</p>
+      <p>Open to backend and full-stack .NET roles, or a conversation about a system you're trying to untangle. Send a note here, or reach out directly.</p>
+      <ul class="contact-list">
+        <li class="has-copy"><a href="mailto:karllouieflorestuazon@gmail.com">Email <span class="arrow mono">→</span></a><button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address">Copy</button></li>
+        <li><a href="https://www.linkedin.com/in/karl-louie-tuazon-063035249" target="_blank" rel="noopener">LinkedIn <span class="arrow mono">→</span></a></li>
+      </ul>
+      <p class="local-time mono" id="cebuTime"></p>
     </div>
-    <ul class="contact-list">
-      <li><a href="mailto:karllouieflorestuazon@gmail.com">Email <span class="arrow mono">→</span></a></li>
-      <li><a href="https://www.linkedin.com/in/karl-louie-tuazon-063035249" target="_blank" rel="noopener">LinkedIn <span class="arrow mono">→</span></a></li>
-    </ul>
+    <form class="contact-form" id="contactForm" novalidate>
+      <span class="cf-label" id="cfTopicLabel">What's this about?</span>
+      <div class="cf-topics" role="radiogroup" aria-labelledby="cfTopicLabel">
+        <label class="topic"><input type="radio" name="topic" value="Hiring" checked><span>Hiring</span></label>
+        <label class="topic"><input type="radio" name="topic" value="Freelance project"><span>Freelance project</span></label>
+        <label class="topic"><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+      </div>
+      <div class="cf-field"><label class="cf-label" for="cfName">Your name</label><input id="cfName" type="text" autocomplete="name"></div>
+      <div class="cf-field"><label class="cf-label" for="cfMsg">Message</label><textarea id="cfMsg" rows="5" maxlength="600"></textarea></div>
+      <div class="cf-meta"><span class="mono" id="cfCount">0 / 600</span><button type="submit" class="btn btn-primary">Compose email</button></div>
+      <p class="cf-note" id="cfNote" role="status">Opens your email app with the message filled in.</p>
+    </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
     <span>© 2026 Karl Louie Tuazon</span>
-    <span class="mono">San Fernando, Cebu, Philippines</span>
+    <span class="mono" id="footerLoc">San Fernando, Cebu, Philippines</span>
   </div>
 </footer>
+
+<div class="palette-overlay" id="palette" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, filter projects, open a demo…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+    <ul id="paletteList" role="listbox" aria-label="Commands"></ul>
+    <div class="palette-foot mono">↑↓ navigate · Enter select · Esc close</div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
 
 <script>
   (function(){
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Nav shadow on scroll
+    var root = document.documentElement;
     var nav = document.querySelector('nav');
+    var navLinks = document.getElementById('navLinks');
+    var menuBtn = document.getElementById('menuBtn');
+    var themeBtn = document.getElementById('themeToggle');
+    var progress = document.getElementById('scrollProgress');
+    var toTop = document.getElementById('toTop');
+
+    // Theme toggle (remembers the choice when storage is available)
+    function syncThemeBtn(){
+      var dark = root.getAttribute('data-theme') === 'dark';
+      themeBtn.textContent = dark ? 'Light' : 'Dark';
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    themeBtn.addEventListener('click', function(){
+      var wasDark = root.getAttribute('data-theme') === 'dark';
+      if(wasDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', 'dark'); }
+      try{ localStorage.setItem('theme', wasDark ? 'light' : 'dark'); }catch(e){}
+      syncThemeBtn();
+    });
+    syncThemeBtn();
+
+    // Mobile menu
+    function closeMenu(){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    }
+    menuBtn.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? 'Close' : 'Menu';
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+    // Scroll: nav shadow, reading progress, back-to-top
+    var activeLinks = {};
+    navLinks.querySelectorAll('a').forEach(function(a){ activeLinks[a.getAttribute('href').slice(1)] = a; });
+    function clearActive(){ Object.keys(activeLinks).forEach(function(k){ activeLinks[k].classList.remove('active'); }); }
+
     var onScroll = function(){
-      if(window.scrollY > 8){ nav.classList.add('is-scrolled'); }
-      else{ nav.classList.remove('is-scrolled'); }
+      var y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 8);
+      var max = root.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      toTop.classList.toggle('is-shown', y > 700);
+      if(y < 200) clearActive();
     };
     document.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+    toTop.addEventListener('click', function(){ window.scrollTo({top:0}); });
+
+    // Highlight the nav link for the section in view
+    if('IntersectionObserver' in window){
+      var spy = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            clearActive();
+            var link = activeLinks[entry.target.id];
+            if(link) link.classList.add('active');
+          }
+        });
+      }, {rootMargin:'-45% 0px -50% 0px'});
+      document.querySelectorAll('section[id]').forEach(function(sec){ spy.observe(sec); });
+    }
 
     // Staggered reveal-on-scroll, grouped by parent container
     document.querySelectorAll('.reveal').forEach(function(el){
@@ -703,6 +1048,395 @@
 
       document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
     }
+
+    // Experience accordion
+    var expItems = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
+    var expAllBtn = document.getElementById('toggleAllExp');
+
+    function refreshExpAll(){
+      var anyCollapsed = expItems.some(function(it){ return it.classList.contains('collapsed'); });
+      expAllBtn.textContent = anyCollapsed ? 'Expand all' : 'Collapse all';
+    }
+    function setCollapsed(item, collapsed){
+      item.classList.toggle('collapsed', collapsed);
+      var b = item.querySelector('.tl-toggle');
+      if(b){
+        b.textContent = collapsed ? 'Details +' : 'Hide \u2212';
+        b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      }
+    }
+    expItems.forEach(function(item, i){
+      var ul = item.querySelector('ul.duties');
+      var role = item.querySelector('.tl-role');
+      if(!ul || !role) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'duties-wrap';
+      ul.parentNode.insertBefore(wrap, ul);
+      wrap.appendChild(ul);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tl-toggle';
+      role.appendChild(btn);
+      btn.addEventListener('click', function(){
+        setCollapsed(item, !item.classList.contains('collapsed'));
+        refreshExpAll();
+      });
+      setCollapsed(item, i !== 0);
+    });
+    expAllBtn.addEventListener('click', function(){
+      var anyCollapsed = expItems.some(function(it){ return it.classList.contains('collapsed'); });
+      expItems.forEach(function(it){ setCollapsed(it, !anyCollapsed); });
+      refreshExpAll();
+    });
+    refreshExpAll();
+
+    // Project filter by technology
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+    var filterBar = document.getElementById('filterBar');
+    var filterCount = document.getElementById('filterCount');
+    var counts = {};
+    cards.forEach(function(card){
+      card._tags = Array.prototype.map.call(card.querySelectorAll('.tag'), function(t){ return t.textContent.trim(); });
+      card._tags.forEach(function(t){ counts[t] = (counts[t] || 0) + 1; });
+    });
+    var tagNames = Object.keys(counts).filter(function(k){ return counts[k] < cards.length; })
+      .sort(function(a, b){ return counts[b] - counts[a] || a.localeCompare(b); });
+    var activeTag = null;
+
+    function applyFilter(tag){
+      activeTag = tag;
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = !tag || card._tags.indexOf(tag) > -1;
+        card.classList.toggle('is-hidden', !match);
+        if(match){ shown++; card.classList.add('is-visible'); card.style.transitionDelay = '0ms'; }
+        card.querySelectorAll('.tag').forEach(function(t){
+          t.classList.toggle('is-match', !!tag && t.textContent.trim() === tag);
+          t.setAttribute('aria-pressed', (!!tag && t.textContent.trim() === tag) ? 'true' : 'false');
+        });
+      });
+      filterBar.querySelectorAll('.chip').forEach(function(c){
+        var on = (c.dataset.tag || '') === (tag || '');
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      filterCount.textContent = tag
+        ? 'Showing ' + shown + ' of ' + cards.length + ' projects using ' + tag + '.'
+        : cards.length + ' projects \u2014 pick a technology to filter.';
+    }
+
+    function makeChip(label, tag){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset.tag = tag || '';
+      b.textContent = label;
+      b.addEventListener('click', function(){ applyFilter(tag && activeTag === tag ? null : tag); });
+      filterBar.appendChild(b);
+    }
+    makeChip('All', null);
+    tagNames.forEach(function(name){ makeChip(name, name); });
+
+    cards.forEach(function(card){
+      card.querySelectorAll('.tag').forEach(function(t){
+        var name = t.textContent.trim();
+        t.setAttribute('role', 'button');
+        t.setAttribute('tabindex', '0');
+        t.setAttribute('title', 'Filter projects by ' + name);
+        var go = function(){
+          applyFilter(activeTag === name ? null : name);
+          filterBar.scrollIntoView({block:'start', behavior: prefersReduced ? 'auto' : 'smooth'});
+        };
+        t.addEventListener('click', go);
+        t.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
+        });
+      });
+    });
+    applyFilter(null);
+
+    // Copy email
+    var copyBtn = document.getElementById('copyEmail');
+    copyBtn.addEventListener('click', function(){
+      var email = 'karllouieflorestuazon@gmail.com';
+      function done(){
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('is-done');
+        showToast('Email address copied');
+        setTimeout(function(){ copyBtn.textContent = 'Copy'; copyBtn.classList.remove('is-done'); }, 1600);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    // ---------- Toast ----------
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-shown');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toastEl.classList.remove('is-shown'); }, 2000);
+    }
+
+    // ---------- Hero stats count-up ----------
+    var EMAIL = 'karllouieflorestuazon@gmail.com';
+    var statEls = Array.prototype.slice.call(document.querySelectorAll('#heroStats .num'));
+    // Computed from the first role on the resume (May 2022), the roles listed, the project cards, and the skills listed
+    var yearsExp = Math.floor((Date.now() - new Date(2022, 4, 1).getTime()) / (365.25 * 24 * 3600 * 1000));
+    var liveTargets = [yearsExp, expItems.length, cards.length, document.querySelectorAll('.skill-col li').length];
+    statEls.forEach(function(el, i){ el.dataset.target = String(liveTargets[i]); });
+
+    function paintStat(el, value){ el.textContent = value + (el.dataset.suffix || ''); }
+    function countUp(el){
+      var target = parseInt(el.dataset.target, 10);
+      if(prefersReduced){ paintStat(el, target); return; }
+      var t0 = null, dur = 900;
+      function step(ts){
+        if(t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur);
+        var eased = 1 - Math.pow(1 - k, 3);
+        paintStat(el, Math.round(target * eased));
+        if(k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    statEls.forEach(function(el){ paintStat(el, 0); });
+    if('IntersectionObserver' in window){
+      var statObs = new IntersectionObserver(function(entries){
+        if(entries[0].isIntersecting){
+          setTimeout(function(){ statEls.forEach(countUp); }, 450);
+          statObs.disconnect();
+        }
+      }, {threshold:0.4});
+      statObs.observe(document.getElementById('heroStats'));
+    } else {
+      statEls.forEach(function(el){ paintStat(el, parseInt(el.dataset.target, 10)); });
+    }
+
+    // ---------- Project card spotlight ----------
+    cards.forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // ---------- Local time in Cebu ----------
+    function tickTime(){
+      try{
+        var t = new Intl.DateTimeFormat('en-US', {hour:'numeric', minute:'2-digit', timeZone:'Asia/Manila'}).format(new Date());
+        document.getElementById('cebuTime').textContent = 'It\u2019s ' + t + ' in Cebu right now (PHT, UTC+8).';
+        document.getElementById('footerLoc').textContent = 'San Fernando, Cebu, Philippines \u00b7 ' + t;
+      }catch(e){}
+    }
+    tickTime();
+    setInterval(tickTime, 30000);
+
+    // ---------- Contact form -> composes an email ----------
+    var cf = document.getElementById('contactForm');
+    var cfName = document.getElementById('cfName');
+    var cfMsg = document.getElementById('cfMsg');
+    var cfCount = document.getElementById('cfCount');
+    var cfNote = document.getElementById('cfNote');
+    function setNote(text, isError){
+      cfNote.textContent = text;
+      cfNote.classList.toggle('error', !!isError);
+    }
+    cfMsg.addEventListener('input', function(){
+      cfCount.textContent = cfMsg.value.length + ' / 600';
+      cfMsg.removeAttribute('aria-invalid');
+    });
+    cfName.addEventListener('input', function(){ cfName.removeAttribute('aria-invalid'); });
+    cf.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = cfName.value.trim();
+      var msg = cfMsg.value.trim();
+      var topic = cf.querySelector('input[name="topic"]:checked').value;
+      if(!name){
+        cfName.setAttribute('aria-invalid', 'true');
+        setNote('Add your name so I know who to reply to.', true);
+        cfName.focus();
+        return;
+      }
+      if(msg.length < 10){
+        cfMsg.setAttribute('aria-invalid', 'true');
+        setNote('Write a short message \u2014 at least 10 characters.', true);
+        cfMsg.focus();
+        return;
+      }
+      var subject = '[Portfolio] ' + topic + ' \u2014 ' + name;
+      var body = msg + '\n\n\u2014 ' + name;
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      setNote('Your email app should open with this message ready to send. If nothing opened, copy my address above and paste it in.', false);
+    });
+
+    // ---------- Command palette ----------
+    var palette = document.getElementById('palette');
+    var pInput = document.getElementById('paletteInput');
+    var pList = document.getElementById('paletteList');
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+    document.getElementById('paletteKey').textContent = isMac ? '\u2318K' : 'Ctrl K';
+
+    function scrollToEl(el, block){ el.scrollIntoView({block: block || 'start', behavior: prefersReduced ? 'auto' : 'smooth'}); }
+    function goSection(id){ var el = document.getElementById(id); if(el) scrollToEl(el); }
+    function flash(el){ el.classList.add('is-flash'); setTimeout(function(){ el.classList.remove('is-flash'); }, 1400); }
+
+    var commands = [];
+    [['about','About'],['skills','Skills'],['experience','Experience'],['projects','Projects'],['education','Education'],['contact','Contact']].forEach(function(sec){
+      commands.push({label:'Go to ' + sec[1], group:'Navigate', keys:sec[1] + ' section', run:function(){ goSection(sec[0]); }});
+    });
+    cards.forEach(function(card){
+      var title = card.querySelector('h3').textContent.trim();
+      var demo = card.querySelector('.p-demo');
+      var href = demo ? demo.getAttribute('href') : '#';
+      var techs = card._tags.join(' ');
+      commands.push({label:'Jump to project: ' + title, group:'Project', keys:techs, run:function(){ applyFilter(null); scrollToEl(card, 'center'); flash(card); }});
+      if(href && href !== '#'){
+        commands.push({label:'Open live demo: ' + title, group:'Demo', keys:'demo ' + techs, run:function(){ window.open(href, '_blank', 'noopener'); }});
+      }
+    });
+    tagNames.forEach(function(name){
+      commands.push({label:'Filter projects: ' + name, group:'Filter', keys:'technology stack tech ' + name, run:function(){
+        applyFilter(name);
+        filterBar.scrollIntoView({block:'start', behavior: prefersReduced ? 'auto' : 'smooth'});
+      }});
+    });
+    commands.push({label:'Clear project filter', group:'Filter', keys:'reset show all', run:function(){ applyFilter(null); }});
+    commands.push({label:'Toggle dark / light theme', group:'Action', keys:'theme dark light mode', run:function(){ themeBtn.click(); }});
+    commands.push({label:'Copy email address', group:'Action', keys:'contact clipboard', run:function(){ copyBtn.click(); }});
+    commands.push({label:'Write a message', group:'Action', keys:'contact form hire hello', run:function(){
+      goSection('contact');
+      setTimeout(function(){ cfName.focus({preventScroll:true}); }, 450);
+    }});
+    commands.push({label:'Open LinkedIn profile', group:'Action', keys:'social', run:function(){
+      window.open('https://www.linkedin.com/in/karl-louie-tuazon-063035249', '_blank', 'noopener');
+    }});
+    commands.push({label:'Expand / collapse all experience', group:'Action', keys:'work history roles', run:function(){ goSection('experience'); expAllBtn.click(); }});
+    commands.push({label:'Back to top', group:'Action', keys:'scroll', run:function(){ window.scrollTo({top:0}); }});
+
+    var shown = [];
+    var activeIdx = 0;
+    var lastFocus = null;
+
+    function scoreCmd(cmd, terms){
+      var hay = (cmd.label + ' ' + cmd.group + ' ' + (cmd.keys || '')).toLowerCase();
+      for(var i = 0; i < terms.length; i++){ if(hay.indexOf(terms[i]) === -1) return -1; }
+      var label = cmd.label.toLowerCase();
+      if(label.indexOf(terms[0]) === 0) return 3;
+      if(label.indexOf(' ' + terms[0]) > -1) return 2;
+      return label.indexOf(terms[0]) > -1 ? 1 : 0;
+    }
+
+    function setActive(i){
+      var items = pList.querySelectorAll('.pal-item');
+      if(!items.length) return;
+      activeIdx = (i + items.length) % items.length;
+      items.forEach(function(el, idx){
+        var on = idx === activeIdx;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-selected', on ? 'true' : 'false');
+        if(on){
+          pInput.setAttribute('aria-activedescendant', el.id);
+          el.scrollIntoView({block:'nearest'});
+        }
+      });
+    }
+
+    function renderPalette(){
+      var q = pInput.value.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
+      shown = commands.map(function(c, idx){ return {c:c, s: terms.length ? scoreCmd(c, terms) : 0, i:idx}; })
+        .filter(function(x){ return x.s >= 0; })
+        .sort(function(a, b){ return (b.s - a.s) || (a.i - b.i); })
+        .map(function(x){ return x.c; });
+      pList.innerHTML = '';
+      if(!shown.length){
+        var empty = document.createElement('li');
+        empty.className = 'pal-empty';
+        empty.textContent = 'No matches for \u201c' + pInput.value.trim() + '\u201d.';
+        pList.appendChild(empty);
+        pInput.removeAttribute('aria-activedescendant');
+        return;
+      }
+      shown.forEach(function(cmd, idx){
+        var li = document.createElement('li');
+        li.className = 'pal-item';
+        li.id = 'pal-' + idx;
+        li.setAttribute('role', 'option');
+        var label = document.createElement('span');
+        label.textContent = cmd.label;
+        var group = document.createElement('span');
+        group.className = 'pal-group';
+        group.textContent = cmd.group;
+        li.appendChild(label);
+        li.appendChild(group);
+        li.addEventListener('mousemove', function(){ if(activeIdx !== idx) setActive(idx); });
+        li.addEventListener('click', function(){ runCommand(cmd); });
+        pList.appendChild(li);
+      });
+      setActive(0);
+    }
+
+    function openPalette(){
+      closeMenu();
+      lastFocus = document.activeElement;
+      palette.hidden = false;
+      document.body.style.overflow = 'hidden';
+      pInput.value = '';
+      renderPalette();
+      pInput.focus();
+    }
+    function closePalette(){
+      if(palette.hidden) return;
+      palette.hidden = true;
+      document.body.style.overflow = '';
+      if(lastFocus && lastFocus.focus){ lastFocus.focus({preventScroll:true}); }
+    }
+    function runCommand(cmd){
+      closePalette();
+      cmd.run();
+    }
+
+    pInput.addEventListener('input', renderPalette);
+    palette.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown'){ e.preventDefault(); setActive(activeIdx + 1); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); setActive(activeIdx - 1); }
+      else if(e.key === 'Home'){ e.preventDefault(); setActive(0); }
+      else if(e.key === 'End'){ e.preventDefault(); setActive(shown.length - 1); }
+      else if(e.key === 'Enter'){ e.preventDefault(); if(shown[activeIdx]) runCommand(shown[activeIdx]); }
+      else if(e.key === 'Tab'){ e.preventDefault(); }
+    });
+    palette.addEventListener('mousedown', function(e){ if(e.target === palette) closePalette(); });
+    document.getElementById('paletteBtn').addEventListener('click', openPalette);
+    document.getElementById('paletteBtnMobile').addEventListener('click', openPalette);
+    document.addEventListener('keydown', function(e){
+      var tag = (e.target && e.target.tagName) || '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable);
+      if((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)){
+        e.preventDefault();
+        if(palette.hidden){ openPalette(); } else { closePalette(); }
+      } else if(e.key === '/' && !typing && palette.hidden && !e.ctrlKey && !e.metaKey && !e.altKey){
+        e.preventDefault();
+        openPalette();
+      } else if(e.key === 'Escape' && !palette.hidden){
+        closePalette();
+      }
+    });
   })();
 </script>
 </body>
