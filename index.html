@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Karl Louie Tuazon — .NET Developer</title>
+<meta name="description" content="Karl Louie Tuazon is a .NET developer in Cebu, Philippines, building backend systems, event-driven services (Kafka) and Angular frontends with C#, ASP.NET Core and SQL Server.">
+<meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1220" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karl Louie Tuazon — .NET Developer">
+<meta property="og:description" content="Backend systems and event-driven services, built on .NET. Six projects with interactive demos.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2312172B'/%3E%3Ctext x='30' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3Crect x='46' y='42' width='8' height='8' fill='%236FA0E8'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Karl Louie Tuazon","jobTitle":".NET Developer","worksFor":{"@type":"Organization","name":"Accenture"},"address":{"@type":"PostalAddress","addressLocality":"San Fernando","addressRegion":"Cebu","addressCountry":"PH"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Cebu Technological University"},"sameAs":["https://www.linkedin.com/in/karl-louie-tuazon-063035249"],"knowsAbout":["C#",".NET","ASP.NET Core","Angular","Apache Kafka","SQL Server","Microservices","Domain-driven design"]}
+</script>
+<noscript><style>.reveal{opacity:1 !important; transform:none !important;}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -562,11 +574,175 @@
   .contact-list a:hover{color:var(--accent);}
   .contact-list .arrow{font-family:'IBM Plex Mono', monospace; color:var(--ink-soft);}
 
-  footer{
-    padding:28px 0 40px;
-    font-size:0.82rem;
-    color:var(--ink-soft);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  /* ---------- Skip link, buttons, print helpers ---------- */
+  .skip-link{
+    position:absolute; left:12px; top:-60px; z-index:200;
+    background:var(--ink); color:var(--on-ink); padding:10px 14px;
+    border-radius:var(--radius); font-size:0.86rem; text-decoration:none;
+    transition:top 0.15s ease;
+  }
+  .skip-link:focus{top:12px;}
+  button.btn{font-family:inherit; cursor:pointer;}
+  .print-only{display:none;}
+  html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after{
+    transition:background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease !important;
+  }
+
+  /* ---------- Hero grid + cursor spotlight ---------- */
+  .hero{position:relative; overflow:hidden;}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0.8;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:radial-gradient(480px circle at var(--hx, 78%) var(--hy, 30%), #000 0%, transparent 72%);
+    mask-image:radial-gradient(480px circle at var(--hx, 78%) var(--hy, 30%), #000 0%, transparent 72%);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px circle at var(--hx, 78%) var(--hy, 30%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+  }
+
+  /* ---------- Approach (code samples) ---------- */
+  .approach{display:grid; grid-template-columns:minmax(0, 0.72fr) minmax(0, 1.28fr); gap:32px; align-items:start;}
+  .approach > *{min-width:0;}
+  .principles{display:flex; flex-direction:column; border-top:1px solid var(--line);}
+  .principle{
+    text-align:left; background:transparent; border:none; border-bottom:1px solid var(--line);
+    border-left:2px solid transparent; padding:16px 16px 16px 18px; cursor:pointer;
+    color:var(--ink-soft); font:inherit;
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .principle:hover{background:var(--surface); color:var(--ink);}
+  .principle .p-title{display:block; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.02rem; color:var(--ink);}
+  .principle .p-blurb{display:none; font-size:0.9rem; margin-top:6px; color:var(--ink-soft); max-width:48ch;}
+  .principle[aria-selected="true"]{background:var(--surface); border-left-color:var(--accent);}
+  .principle[aria-selected="true"] .p-blurb{display:block;}
+  .code-window{background:#0F1424; border:1px solid #232B45; border-radius:var(--radius); overflow:hidden; min-width:0;}
+  .code-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 14px; background:#141A2E; border-bottom:1px solid #232B45;
+  }
+  .code-file{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:#C5CCE0;}
+  .code-lang{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:#7C86A3;
+    border:1px solid #2C3552; border-radius:3px; padding:1px 7px; margin-left:10px;
+  }
+  .code-copy{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:#9AA3BC;
+    background:transparent; border:1px solid #2C3552; border-radius:3px; padding:4px 10px; cursor:pointer;
+  }
+  .code-copy:hover{color:#8FB4F0; border-color:#8FB4F0;}
+  .code-body{
+    margin:0; padding:16px 0; overflow-x:auto;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; line-height:1.7;
+    color:#E1E6F3; counter-reset:ln;
+  }
+  .code-body code{display:block; min-width:max-content; font-family:inherit;}
+  .cl{display:block; padding-right:18px; white-space:pre; animation:lineIn 0.35s ease both;}
+  .cl::before{
+    counter-increment:ln; content:counter(ln);
+    display:inline-block; width:2.6em; padding-right:1em; text-align:right; color:#4B5575; user-select:none;
+  }
+  @keyframes lineIn{from{opacity:0; transform:translateX(-6px);} to{opacity:1; transform:none;}}
+  .t-com{color:#7C86A3; font-style:italic;}
+  .t-str, .t-num{color:#D9B26F;}
+  .t-kw{color:#8FB4F0;}
+  .t-typ{color:#8FD3BC;}
+  .t-fn{color:#F1F3FA;}
+  .code-note{font-size:0.76rem; color:var(--ink-soft); margin-top:12px;}
+
+  /* ---------- Career bar ---------- */
+  .career{margin-bottom:36px;}
+  .career-track{position:relative; height:44px; background:var(--line); border-radius:var(--radius);}
+  .career-block{
+    position:absolute; top:0; bottom:0;
+    border:1px solid var(--accent); border-radius:var(--radius);
+    background:color-mix(in srgb, var(--accent) var(--mix, 30%), var(--surface));
+    color:var(--ink); font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    padding:0 8px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+    cursor:pointer; text-align:left;
+  }
+  .career-block.is-current{color:var(--on-ink);}
+  .career-block:hover, .career-block:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);}
+  .career-years{position:relative; height:20px; margin-top:6px;}
+  .career-years span{
+    position:absolute; transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--ink-soft); white-space:nowrap;
+  }
+  .career-years span:first-child{transform:none;}
+  .career-readout{margin:10px 0 0; font-size:0.82rem; color:var(--ink-soft); min-height:1.5em;}
+  .tl-item .period .dur{display:block; margin-top:6px; color:var(--accent); font-size:0.72rem;}
+  .tl-item.is-flash{box-shadow:0 0 0 2px var(--accent);}
+
+  /* ---------- Skill usage tooltip ---------- */
+  .skill-col li{position:relative;}
+  .skill-tip{
+    position:absolute; left:0; top:calc(100% - 2px); z-index:30;
+    width:max-content; max-width:230px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:0 8px 24px rgba(18,23,43,0.14);
+    padding:10px 12px; font-size:0.78rem; line-height:1.5; color:var(--ink-soft);
+    opacity:0; pointer-events:none; transform:translateY(4px);
+    transition:opacity 0.15s ease, transform 0.15s ease;
+  }
+  .skill-tip.flip{left:auto; right:0;}
+  .skill-tip strong{color:var(--ink); font-weight:500;}
+  .skill-col li:hover .skill-tip, .skill-col li:focus-within .skill-tip{opacity:1; transform:none;}
+
+  /* ---------- Chips count, project actions, preview ---------- */
+  .chip-n{margin-left:6px; opacity:0.65;}
+  .project-card .p-actions{
+    display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px;
+    border-top:1px solid var(--line); padding-top:16px; margin-top:6px;
+  }
+  .project-card .p-actions .p-demo{border-top:none; padding-top:0; margin-top:0;}
+  .p-preview{
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem;
+    color:var(--on-ink); background:var(--ink); border:1px solid var(--ink);
+    border-radius:var(--radius); padding:6px 12px; cursor:pointer;
+    transition:background 0.15s ease, border-color 0.15s ease;
+  }
+  .p-preview:hover{background:var(--accent); border-color:var(--accent);}
+  .p-soon{font-size:0.84rem; color:var(--ink-soft);}
+  .preview-overlay{
+    position:fixed; inset:0; z-index:110; background:rgba(18,23,43,0.55);
+    display:flex; align-items:center; justify-content:center; padding:3vh 2vw;
+  }
+  .preview-overlay[hidden]{display:none;}
+  .preview{
+    width:min(1120px, 100%); height:min(86vh, 860px);
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    display:flex; flex-direction:column; overflow:hidden;
+    box-shadow:0 24px 70px rgba(18,23,43,0.35);
+  }
+  .preview-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 14px; border-bottom:1px solid var(--line); background:var(--bg);
+  }
+  .preview-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:0.95rem;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .preview-actions{display:flex; align-items:center; gap:12px; flex-shrink:0;}
+  .preview-actions a{font-size:0.82rem; color:var(--accent); text-decoration:none;}
+  .preview-actions a:hover{text-decoration:underline;}
+  .preview iframe{flex:1; width:100%; border:none; background:#fff;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0 52px; font-size:0.86rem; color:var(--ink-soft);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1.1fr; gap:32px;}
+  .footer-brand{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.02rem; color:var(--ink); margin-bottom:8px;}
+  .footer-grid p{max-width:36ch;}
+  .footer-links{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+  .footer-links a{text-decoration:none;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-meta{display:grid; gap:8px; align-content:start; font-size:0.78rem;}
+
+  @media (max-width: 1100px){
+    .nav-links{gap:20px;}
+    .nav-right{gap:18px;}
+    .palette-btn .kbd{display:none;}
   }
 
   /* ---------- Responsive ---------- */
@@ -574,6 +750,8 @@
     .skills-grid{grid-template-columns:repeat(3, 1fr);}
   }
   @media (max-width: 860px){
+    .approach{grid-template-columns:minmax(0, 1fr);}
+    .footer-grid{grid-template-columns:1fr; gap:24px;}
     .about-grid{grid-template-columns:1fr; gap:32px;}
     .skills-grid{grid-template-columns:repeat(2, 1fr);}
     .project-grid{grid-template-columns:1fr;}
@@ -600,9 +778,62 @@
     .hero-stats{grid-template-columns:repeat(2, minmax(0,1fr));}
     .skills-grid{grid-template-columns:1fr;}
   }
+
+  /* ---------- Print: turns the page into a one-go résumé ---------- */
+  @media print{
+    :root, :root[data-theme="dark"]{
+      --bg:#fff; --surface:#fff; --ink:#000; --ink-soft:#333; --line:#bbb;
+      --accent:#1d3f73; --accent-soft:#eef2f8; --gold:#7a5a22; --on-ink:#fff;
+      color-scheme:light;
+    }
+    @page{margin:14mm;}
+    body{background:#fff; font-size:10.5pt;}
+    nav, .scroll-progress, .to-top, .toast, .palette-overlay, .preview-overlay, .skip-link,
+    .hero-stats, .cta-row, .filter-bar, .filter-count, .section-tools .icon-btn, .tl-toggle,
+    .contact-form, .career, #approach, .copy-btn, .p-actions, .hero::before, .hero::after,
+    .local-time, .footer-links, .footer-meta{display:none !important;}
+    .hero{padding:0 0 14px;}
+    .hero *{opacity:1 !important; animation:none !important; transform:none !important;}
+    .print-only{display:block; font-size:0.86rem; margin-top:10px;}
+    section{padding:16px 0; border-top:1px solid #ccc;}
+    .reveal{opacity:1 !important; transform:none !important;}
+    .tl-item .duties-wrap{grid-template-rows:1fr !important; margin-bottom:10px !important;}
+    .tl-item, .project-card, .skill-col{break-inside:avoid;}
+    .project-card.is-hidden{display:flex !important;}
+    .project-card::before{display:none;}
+    .project-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .project-card{padding:14px;}
+    .skills-grid{grid-template-columns:repeat(5, 1fr);}
+    .contact-inner{grid-template-columns:1fr;}
+    a{text-decoration:none;}
+    footer{padding:14px 0 0;}
+    footer{display:none !important;}
+    body{font-size:10pt; line-height:1.4;}
+    .eyebrow{margin-bottom:6px;}
+    .hero h1{font-size:21pt !important; margin-bottom:8px;}
+    .hero p.lede{font-size:10pt; max-width:none; margin-bottom:8px;}
+    section{padding:12px 0;}
+    .section-head{margin-bottom:12px; break-after:avoid;}
+    .section-head h2{font-size:14pt;}
+    .about-grid{grid-template-columns:1.6fr 1fr; gap:24px;}
+    .about-grid p{font-size:10pt; margin-bottom:8px; max-width:none;}
+    .fact-list li{padding:5px 0; font-size:9pt;}
+    .skill-col{padding:10px;}
+    .skill-col h3{margin-bottom:6px;}
+    .skill-col li a{padding:2px 0; font-size:9pt;}
+    .tl-item{grid-template-columns:100px 1fr !important; gap:20px; padding:12px 0;}
+    .tl-item .duties-wrap > ul.duties li{font-size:9.5pt; margin-bottom:2px;}
+    .project-card{padding:12px; gap:6px;}
+    .project-card h3{font-size:11pt;}
+    .project-card p{font-size:9pt;}
+    .contact-inner h2{font-size:14pt; margin-bottom:8px;}
+    .contact-inner p{margin-bottom:8px;}
+    .edu-item{grid-template-columns:100px 1fr !important; padding:12px 0;}
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav>
   <div class="wrap">
@@ -611,6 +842,7 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#approach">Approach</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -624,15 +856,18 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap">
     <div>
       <p class="eyebrow mono">// .net developer, cebu, philippines</p>
-      <h1>Full-Stack Engineering | .NET, Angular, AI & Distributed Systems.</h1>
+      <h1>Backend systems and event-driven services, built on .NET.</h1>
       <p class="lede">I'm Karl Louie Tuazon, a performance-driven software developer with a track record of building scalable web applications and RESTful APIs in Agile teams. My core stack is C#, ASP.NET Core, and SQL Server, paired with Angular on the frontend and Kafka for real-time, event-driven processing — all built around DDD and clean-code practices.</p>
+      <p class="print-only">karllouieflorestuazon@gmail.com · linkedin.com/in/karl-louie-tuazon-063035249 · San Fernando, Cebu, Philippines</p>
       <div class="cta-row">
         <a href="#projects" class="btn btn-primary">View projects</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        <button type="button" class="btn btn-ghost" id="printBtn">Save résumé as PDF</button>
       </div>
       <div class="hero-stats" id="heroStats">
         <div><span class="num" data-target="4" data-suffix="+">4+</span><span class="lbl">years of experience</span></div>
@@ -721,17 +956,44 @@
   </div>
 </section>
 
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I build</h2>
+      <span class="section-num mono">03</span>
+    </div>
+    <div class="approach reveal">
+      <div class="principles" id="principles" role="tablist" aria-orientation="vertical" aria-label="Engineering practices"></div>
+      <div>
+        <div class="code-window">
+          <div class="code-bar">
+            <div><span class="code-file" id="codeFile"></span><span class="code-lang" id="codeLang"></span></div>
+            <button type="button" class="code-copy" id="codeCopy">Copy</button>
+          </div>
+          <pre class="code-body" id="codePanel" role="tabpanel" tabindex="0" aria-label="Code sample"><code id="codeEl"></code></pre>
+        </div>
+        <p class="code-note mono">Illustrative samples written for this portfolio — not code from any employer or client.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
     <div class="section-head">
       <h2>Experience</h2>
       <div class="section-tools">
         <button class="icon-btn" id="toggleAllExp" type="button">Expand all</button>
-        <span class="section-num mono">03</span>
+        <span class="section-num mono">04</span>
       </div>
     </div>
+    <div class="career" id="career">
+      <div class="career-track" id="careerTrack" role="group" aria-label="Career timeline from May 2022 to present"></div>
+      <div class="career-years" id="careerYears" aria-hidden="true"></div>
+      <p class="career-readout mono" id="careerReadout" aria-live="polite">Hover or tap a block to preview a role — click to jump to its details.</p>
+    </div>
     <div class="timeline">
-      <div class="tl-item reveal">
+      <div class="tl-item reveal" data-start="2026-01" data-end="present">
         <span class="period mono">Jan 2026 —<br>Present</span>
         <div>
           <div class="tl-role">
@@ -752,7 +1014,7 @@
         </div>
       </div>
 
-      <div class="tl-item reveal">
+      <div class="tl-item reveal" data-start="2024-11" data-end="2026-01">
         <span class="period mono">Nov 2024 —<br>Jan 2026</span>
         <div>
           <div class="tl-role">
@@ -772,7 +1034,7 @@
         </div>
       </div>
 
-      <div class="tl-item reveal">
+      <div class="tl-item reveal" data-start="2023-09" data-end="2024-09">
         <span class="period mono">Sep 2023 —<br>Sep 2024</span>
         <div>
           <div class="tl-role">
@@ -791,7 +1053,7 @@
         </div>
       </div>
 
-      <div class="tl-item reveal">
+      <div class="tl-item reveal" data-start="2022-05" data-end="2023-09">
         <span class="period mono">May 2022 —<br>Sep 2023</span>
         <div>
           <div class="tl-role">
@@ -816,7 +1078,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Selected projects</h2>
-      <span class="section-num mono">04</span>
+      <span class="section-num mono">05</span>
     </div>
     <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by technology"></div>
     <p class="filter-count" id="filterCount" aria-live="polite"></p>
@@ -830,7 +1092,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">RxJS</span><span class="tag">.NET Web API</span><span class="tag">SQL Server</span>
         </div>
-        <a href="#" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="hr-payroll-demo.html">Live preview</button><a href="https://bespoke-selkie-5dc14e.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="project-card reveal">
         <span class="p-num">02</span>
@@ -841,7 +1103,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">MediatR</span><span class="tag">SQL Server</span>
         </div>
-        <a href="#" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="hr-payroll-demo.html">Live preview</button><a href="https://deft-cranachan-fbabc4.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="project-card reveal">
         <span class="p-num">03</span>
@@ -852,7 +1114,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">MediatR</span><span class="tag">Hangfire</span><span class="tag">SQL Server</span>
         </div>
-        <a href="hr-payroll-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="hr-payroll-demo.html">Live preview</button><a href="https://taupe-liger-811ea8.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="project-card reveal">
         <span class="p-num">04</span>
@@ -863,7 +1125,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">NgRx</span><span class="tag">JWT</span><span class="tag">Redis</span><span class="tag">SQL Server</span>
         </div>
-        <a href="crm-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="crm-demo.html">Live preview</button><a href="https://resilient-salamander-b09d35.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="project-card reveal">
         <span class="p-num">05</span>
@@ -874,7 +1136,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">SignalR</span><span class="tag">Kafka</span><span class="tag">SQL Server</span><span class="tag">Redis</span>
         </div>
-        <a href="logistics-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="logistics-demo.html">Live preview</button><a href="https://zingy-narwhal-f95bb3.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
       <div class="project-card reveal">
         <span class="p-num">06</span>
@@ -885,7 +1147,7 @@
         <div class="tag-row">
           <span class="tag">Angular</span><span class="tag">JWT</span><span class="tag">MediatR</span><span class="tag">Redis</span><span class="tag">SQL Server</span>
         </div>
-        <a href="banking-demo.html" class="p-demo" target="_blank" rel="noopener">View demo <span aria-hidden="true">→</span></a>
+        <div class="p-actions"><button type="button" class="p-preview" data-src="banking-demo.html">Live preview</button><a href="https://exquisite-squirrel-251def.netlify.app/" class="p-demo" target="_blank" rel="noopener">Open full page <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </div>
@@ -895,7 +1157,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Education</h2>
-      <span class="section-num mono">05</span>
+      <span class="section-num mono">06</span>
     </div>
     <div class="edu-item reveal">
       <span class="period mono">2023</span>
@@ -932,13 +1194,41 @@
     </form>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
-    <span>© 2026 Karl Louie Tuazon</span>
-    <span class="mono" id="footerLoc">San Fernando, Cebu, Philippines</span>
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">Karl Louie Tuazon.</div>
+      <p>.NET developer building backend systems, event-driven services and Angular frontends from Cebu, Philippines.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#approach">How I build</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-meta mono">
+      <span id="footerLoc">San Fernando, Cebu, Philippines</span>
+      <span>Press <span class="kbd" id="footerKey">Ctrl K</span> to search the site</span>
+      <span>© 2026 Karl Louie Tuazon · Plain HTML, CSS &amp; JS</span>
+    </div>
   </div>
 </footer>
+
+<div class="preview-overlay" id="preview" hidden>
+  <div class="preview" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-bar">
+      <span class="preview-title" id="previewTitle"></span>
+      <div class="preview-actions">
+        <a id="previewOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button type="button" class="icon-btn" id="previewClose">Close</button>
+      </div>
+    </div>
+    <iframe id="previewFrame" title="Live demo preview" sandbox="allow-scripts" src="about:blank"></iframe>
+  </div>
+</div>
 
 <div class="palette-overlay" id="palette" hidden>
   <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -971,6 +1261,8 @@
     }
     themeBtn.addEventListener('click', function(){
       var wasDark = root.getAttribute('data-theme') === 'dark';
+      root.classList.add('theme-anim');
+      setTimeout(function(){ root.classList.remove('theme-anim'); }, 450);
       if(wasDark){ root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', 'dark'); }
       try{ localStorage.setItem('theme', wasDark ? 'light' : 'dark'); }catch(e){}
       syncThemeBtn();
@@ -994,7 +1286,7 @@
     // Scroll: nav shadow, reading progress, back-to-top
     var activeLinks = {};
     navLinks.querySelectorAll('a').forEach(function(a){ activeLinks[a.getAttribute('href').slice(1)] = a; });
-    function clearActive(){ Object.keys(activeLinks).forEach(function(k){ activeLinks[k].classList.remove('active'); }); }
+    function clearActive(){ Object.keys(activeLinks).forEach(function(k){ activeLinks[k].classList.remove('active'); activeLinks[k].removeAttribute('aria-current'); }); }
 
     var onScroll = function(){
       var y = window.scrollY;
@@ -1015,7 +1307,7 @@
           if(entry.isIntersecting){
             clearActive();
             var link = activeLinks[entry.target.id];
-            if(link) link.classList.add('active');
+            if(link){ link.classList.add('active'); link.setAttribute('aria-current', 'true'); }
           }
         });
       }, {rootMargin:'-45% 0px -50% 0px'});
@@ -1130,7 +1422,11 @@
       b.type = 'button';
       b.className = 'chip';
       b.dataset.tag = tag || '';
-      b.textContent = label;
+      b.appendChild(document.createTextNode(label));
+      var cnt = document.createElement('span');
+      cnt.className = 'chip-n';
+      cnt.textContent = tag ? counts[tag] : cards.length;
+      b.appendChild(cnt);
       b.addEventListener('click', function(){ applyFilter(tag && activeTag === tag ? null : tag); });
       filterBar.appendChild(b);
     }
@@ -1297,7 +1593,7 @@
     function flash(el){ el.classList.add('is-flash'); setTimeout(function(){ el.classList.remove('is-flash'); }, 1400); }
 
     var commands = [];
-    [['about','About'],['skills','Skills'],['experience','Experience'],['projects','Projects'],['education','Education'],['contact','Contact']].forEach(function(sec){
+    [['about','About'],['skills','Skills'],['approach','How I build'],['experience','Experience'],['projects','Projects'],['education','Education'],['contact','Contact']].forEach(function(sec){
       commands.push({label:'Go to ' + sec[1], group:'Navigate', keys:sec[1] + ' section', run:function(){ goSection(sec[0]); }});
     });
     cards.forEach(function(card){
@@ -1307,7 +1603,8 @@
       var techs = card._tags.join(' ');
       commands.push({label:'Jump to project: ' + title, group:'Project', keys:techs, run:function(){ applyFilter(null); scrollToEl(card, 'center'); flash(card); }});
       if(href && href !== '#'){
-        commands.push({label:'Open live demo: ' + title, group:'Demo', keys:'demo ' + techs, run:function(){ window.open(href, '_blank', 'noopener'); }});
+        commands.push({label:'Preview demo: ' + title, group:'Demo', keys:'demo live preview ' + techs, run:function(){ openPreview(href, title); }});
+        commands.push({label:'Open demo in new tab: ' + title, group:'Demo', keys:'demo ' + techs, run:function(){ window.open(href, '_blank', 'noopener'); }});
       }
     });
     tagNames.forEach(function(name){
@@ -1437,6 +1734,417 @@
         closePalette();
       }
     });
+
+    // ---------- Hero grid spotlight ----------
+    var heroEl = document.querySelector('.hero');
+    var heroRaf = null;
+    heroEl.addEventListener('pointermove', function(e){
+      if(heroRaf) return;
+      var x = e.clientX, y = e.clientY;
+      heroRaf = requestAnimationFrame(function(){
+        heroRaf = null;
+        var r = heroEl.getBoundingClientRect();
+        heroEl.style.setProperty('--hx', (x - r.left) + 'px');
+        heroEl.style.setProperty('--hy', (y - r.top) + 'px');
+      });
+    });
+
+    // ---------- Print / save as PDF ----------
+    document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+    document.getElementById('footerKey').textContent = isMac ? '\u2318K' : 'Ctrl K';
+
+    // ---------- Career timeline bar ----------
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function ymIndex(str){ var a = str.split('-'); return parseInt(a[0], 10) * 12 + parseInt(a[1], 10) - 1; }
+    function fmtYm(str){ var a = str.split('-'); return MONTHS[parseInt(a[1], 10) - 1] + ' ' + a[0]; }
+    function durText(m){
+      var y = Math.floor(m / 12), mo = m % 12, parts = [];
+      if(y) parts.push(y + (y === 1 ? ' yr' : ' yrs'));
+      if(mo) parts.push(mo + (mo === 1 ? ' mo' : ' mos'));
+      return parts.join(' ');
+    }
+    var nowDate = new Date();
+    var nowIdx = nowDate.getFullYear() * 12 + nowDate.getMonth();
+    var careerRoles = expItems.map(function(item){
+      var present = item.dataset.end === 'present';
+      var s0 = ymIndex(item.dataset.start);
+      var e0 = present ? nowIdx : ymIndex(item.dataset.end);
+      var coFull = item.querySelector('.co').textContent.trim();
+      var acr = coFull.match(/\(([^)]+)\)/);
+      var months = e0 - s0 + 1;
+      var periodCell = item.querySelector('.period');
+      var dur = document.createElement('span');
+      dur.className = 'dur';
+      dur.textContent = durText(months);
+      periodCell.appendChild(dur);
+      return {
+        item:item, s:s0, e:e0, months:months, present:present,
+        co:coFull, short: acr ? acr[1] : coFull,
+        role:item.querySelector('h3').textContent.trim(),
+        range: fmtYm(item.dataset.start) + ' \u2013 ' + (present ? 'Present' : fmtYm(item.dataset.end))
+      };
+    });
+    var careerTrack = document.getElementById('careerTrack');
+    var careerYears = document.getElementById('careerYears');
+    var careerReadout = document.getElementById('careerReadout');
+    var careerDefault = careerReadout.textContent;
+    var careerStart = Math.min.apply(null, careerRoles.map(function(r){ return r.s; }));
+    var careerSpan = nowIdx - careerStart + 1;
+    var mixes = [100, 40, 30, 24];
+    careerRoles.forEach(function(r, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'career-block' + (r.present ? ' is-current' : '');
+      b.style.left = ((r.s - careerStart) / careerSpan * 100) + '%';
+      b.style.width = (r.months / careerSpan * 100) + '%';
+      b.style.setProperty('--mix', (mixes[i] || 24) + '%');
+      b.style.zIndex = String(careerRoles.length - i);
+      b.textContent = r.short;
+      var summary = r.co + ' \u2014 ' + r.role + ' \u00b7 ' + r.range + ' \u00b7 ' + durText(r.months);
+      b.setAttribute('aria-label', summary + '. Jump to details.');
+      var show = function(){ careerReadout.textContent = summary; };
+      b.addEventListener('mouseenter', show);
+      b.addEventListener('focus', show);
+      b.addEventListener('mouseleave', function(){ careerReadout.textContent = careerDefault; });
+      b.addEventListener('blur', function(){ careerReadout.textContent = careerDefault; });
+      b.addEventListener('click', function(){
+        var wasCollapsed = r.item.classList.contains('collapsed');
+        setCollapsed(r.item, false);
+        refreshExpAll();
+        setTimeout(function(){ scrollToEl(r.item, 'center'); flash(r.item); }, wasCollapsed ? 320 : 0);
+      });
+      careerTrack.appendChild(b);
+    });
+    (function(){
+      var first = document.createElement('span');
+      var startYm = new Date(Math.floor(careerStart / 12), careerStart % 12, 1);
+      first.textContent = MONTHS[startYm.getMonth()] + ' ' + startYm.getFullYear();
+      first.style.left = '0%';
+      careerYears.appendChild(first);
+      var y0 = Math.floor(careerStart / 12) + 1;
+      for(var y = y0; y <= nowDate.getFullYear(); y++){
+        var pos = (y * 12 - careerStart) / careerSpan * 100;
+        if(pos < 9 || pos > 100) continue;
+        var t = document.createElement('span');
+        t.textContent = String(y);
+        t.style.left = pos + '%';
+        careerYears.appendChild(t);
+      }
+    })();
+
+    // ---------- Skill usage tooltips (computed from the page's own roles and projects) ----------
+    var skillRules = {
+      'C#': /c#|\.net|asp\.net/, '.NET / .NET Core': /\.net/, 'TypeScript': /typescript/, 'JavaScript': /javascript/,
+      'ASP.NET Core Web API': /web api|\.net core/, 'ASP.NET MVC': /\.net mvc/, 'Microservices': /microservice/,
+      'Kafka Integration': /kafka/, 'SQL Server (MSSQL)': /sql server|mssql/,
+      'Entity Framework Core': /entity framework|ef core/, 'Azure DevOps': /azure devops/,
+      'Unit Testing': /unit test/, 'Angular': /angular/, 'React (prior roles)': /\breact\b/,
+      'Git': /\bgit\b/, 'Tailwind CSS': /tailwind/
+    };
+    var roleTexts = careerRoles.map(function(r){ return r.item.textContent.toLowerCase(); });
+    var cardTexts = cards.map(function(c){ return c.textContent.toLowerCase(); });
+    document.querySelectorAll('.skill-col li').forEach(function(li, i){
+      var a = li.querySelector('a');
+      var rule = a && skillRules[a.textContent.trim()];
+      if(!rule) return;
+      var usedRoles = careerRoles.filter(function(r, idx){ return rule.test(roleTexts[idx]); });
+      var usedProjects = cardTexts.filter(function(t){ return rule.test(t); }).length;
+      if(!usedRoles.length && !usedProjects) return;
+      var tip = document.createElement('span');
+      tip.className = 'skill-tip';
+      tip.id = 'skilltip-' + i;
+      tip.setAttribute('role', 'tooltip');
+      var bits = [];
+      if(usedRoles.length){
+        bits.push('<strong>' + usedRoles.length + ' of ' + careerRoles.length + ' roles</strong> \u2014 ' + usedRoles.map(function(r){ return r.short; }).join(', '));
+      }
+      if(usedProjects){
+        bits.push('<strong>' + usedProjects + ' of ' + cards.length + ' projects</strong>');
+      }
+      tip.innerHTML = bits.join('<br>');
+      li.appendChild(tip);
+      a.setAttribute('aria-describedby', tip.id);
+      var place = function(){
+        tip.classList.remove('flip');
+        if(tip.getBoundingClientRect().right > window.innerWidth - 12) tip.classList.add('flip');
+      };
+      li.addEventListener('mouseenter', place);
+      li.addEventListener('focusin', place);
+    });
+
+    // ---------- "How I build": code samples ----------
+    var principles = [
+      {
+        id:'ddd', title:'Domain-driven design', file:'Wallet.cs', lang:'cs',
+        blurb:'Business rules live in the domain model, not in controllers \u2014 limits, balances and invariants are enforced in one place.',
+        code:[
+'public sealed class Wallet : AggregateRoot',
+'{',
+'    public Guid Id { get; private set; }',
+'    public decimal Balance { get; private set; }',
+'    public decimal DailyLimit { get; private init; }',
+'',
+'    public void Debit(decimal amount, decimal spentToday)',
+'    {',
+'        if (amount <= 0)',
+'            throw new DomainException("Amount must be positive.");',
+'        if (spentToday + amount > DailyLimit)',
+'            throw new DomainException("Daily transfer limit exceeded.");',
+'        if (amount > Balance)',
+'            throw new DomainException("Insufficient funds.");',
+'',
+'        Balance -= amount;',
+'        Raise(new WalletDebited(Id, amount));',
+'    }',
+'}'].join('\n')
+      },
+      {
+        id:'cqrs', title:'Commands & handlers with MediatR', file:'TransferFundsHandler.cs', lang:'cs',
+        blurb:'Each use case is a small request/handler pair, which keeps Web API controllers thin and every flow easy to test.',
+        code:[
+'public record TransferFunds(Guid From, Guid To, decimal Amount) : IRequest<Guid>;',
+'',
+'public sealed class TransferFundsHandler : IRequestHandler<TransferFunds, Guid>',
+'{',
+'    private readonly ILedgerRepository _ledger;',
+'    private readonly IUnitOfWork _uow;',
+'',
+'    public TransferFundsHandler(ILedgerRepository ledger, IUnitOfWork uow)',
+'        => (_ledger, _uow) = (ledger, uow);',
+'',
+'    public async Task<Guid> Handle(TransferFunds cmd, CancellationToken ct)',
+'    {',
+'        // One debit and one credit, always posted together',
+'        var entry = LedgerEntry.Post(cmd.From, cmd.To, cmd.Amount);',
+'',
+'        await _ledger.AddAsync(entry, ct);',
+'        await _uow.CommitAsync(ct);',
+'',
+'        return entry.TransactionId;',
+'    }',
+'}'].join('\n')
+      },
+      {
+        id:'kafka', title:'Event-driven with Kafka', file:'OrderEventsConsumer.cs', lang:'cs',
+        blurb:'Consumers turn Kafka messages into domain events, and offsets are committed only after the event has been handled.',
+        code:[
+'public sealed class OrderEventsConsumer : BackgroundService',
+'{',
+'    protected override async Task ExecuteAsync(CancellationToken ct)',
+'    {',
+'        using var consumer = new ConsumerBuilder<string, string>(_config).Build();',
+'        consumer.Subscribe("orders.status-changed");',
+'',
+'        while (!ct.IsCancellationRequested)',
+'        {',
+'            var result = consumer.Consume(ct);',
+'            var evt = JsonSerializer.Deserialize<OrderStatusChanged>(result.Message.Value)!;',
+'',
+'            await _mediator.Publish(evt, ct);   // fan out to event handlers',
+'            consumer.Commit(result);            // only after handling succeeds',
+'        }',
+'    }',
+'}'].join('\n')
+      },
+      {
+        id:'jobs', title:'Scheduled work with Hangfire', file:'PayrollJobs.cs', lang:'cs',
+        blurb:'Recurring work such as payroll runs lives in the background-job layer, off the request path and observable on its own.',
+        code:[
+'public static class PayrollJobs',
+'{',
+'    public static void Register()',
+'    {',
+'        // 06:00 on the 15th and 30th of every month',
+'        RecurringJob.AddOrUpdate<IPayrollService>(',
+'            "semi-monthly-payroll",',
+'            service => service.RunPayrollAsync(CancellationToken.None),',
+'            "0 6 15,30 * *");',
+'    }',
+'}'].join('\n')
+      },
+      {
+        id:'tests', title:'Tested by default', file:'WalletTests.cs', lang:'cs',
+        blurb:'Unit tests sit next to the domain rules they protect, so a limit or ledger regression fails the build, not production.',
+        code:[
+'public class WalletTests',
+'{',
+'    [Fact]',
+'    public void Debit_over_daily_limit_is_rejected()',
+'    {',
+'        var wallet = Wallet.Open(balance: 80_000m, dailyLimit: 50_000m);',
+'',
+'        var act = () => wallet.Debit(amount: 32_000m, spentToday: 20_000m);',
+'',
+'        Assert.Throws<DomainException>(act);',
+'        Assert.Equal(80_000m, wallet.Balance);   // nothing changed',
+'    }',
+'}'].join('\n')
+      },
+      {
+        id:'ngrx', title:'Typed Angular state with NgRx', file:'orders.effects.ts', lang:'ts',
+        blurb:'Actions, reducers and effects keep Angular screens predictable \u2014 data flows one way and side effects stay in one place.',
+        code:[
+'export const loadOrders = createAction(\'[Orders] Load\');',
+'export const ordersLoaded = createAction(',
+'  \'[Orders] Loaded\',',
+'  props<{ orders: Order[] }>()',
+');',
+'',
+'@Injectable()',
+'export class OrdersEffects {',
+'  load$ = createEffect(() =>',
+'    this.actions$.pipe(',
+'      ofType(loadOrders),',
+'      switchMap(() =>',
+'        this.api.getOrders().pipe(map(orders => ordersLoaded({ orders })))',
+'      )',
+'    )',
+'  );',
+'',
+'  constructor(private actions$: Actions, private api: OrdersApi) {}',
+'}'].join('\n')
+      }
+    ];
+
+    var KW = {
+      cs:'abstract|async|await|bool|class|const|decimal|else|false|for|foreach|if|init|int|internal|new|null|override|private|protected|public|readonly|record|return|sealed|static|string|this|throw|true|using|var|void|while',
+      ts:'async|await|class|const|export|extends|false|from|function|implements|import|interface|let|new|null|private|readonly|return|this|true|type|void'
+    };
+    var reCom = /\/\/[^\n]*/.source;
+    var reStr = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/.source;
+    var reNum = /\b\d[\d_]*(?:\.\d+)?m?\b/.source;
+    var reFn  = /\b[A-Za-z_][A-Za-z0-9_]*(?=\()/.source;
+    var reTyp = /\b[A-Z][A-Za-z0-9_]*\b/.source;
+    var reCache = {};
+    function esc(t){ return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function highlightLine(line, lang){
+      var re = reCache[lang] || (reCache[lang] = new RegExp('(' + reCom + ')|(' + reStr + ')|(' + reNum + ')|(\\b(?:' + KW[lang] + ')\\b)|(' + reFn + ')|(' + reTyp + ')', 'g'));
+      re.lastIndex = 0;
+      var out = '', last = 0, m;
+      while((m = re.exec(line)) !== null){
+        out += esc(line.slice(last, m.index));
+        var cls = m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-num' : m[4] ? 't-kw' : m[5] ? 't-fn' : 't-typ';
+        out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+        last = m.index + m[0].length;
+        if(m[0].length === 0) re.lastIndex++;
+      }
+      return out + esc(line.slice(last));
+    }
+
+    var principlesEl = document.getElementById('principles');
+    var codeEl = document.getElementById('codeEl');
+    var codePanel = document.getElementById('codePanel');
+    var codeFile = document.getElementById('codeFile');
+    var codeLang = document.getElementById('codeLang');
+    var principleBtns = [];
+    var activePrinciple = 0;
+
+    function selectPrinciple(i, focusIt){
+      activePrinciple = (i + principles.length) % principles.length;
+      var pr = principles[activePrinciple];
+      principleBtns.forEach(function(b, idx){
+        var on = idx === activePrinciple;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      if(focusIt) principleBtns[activePrinciple].focus();
+      codeFile.textContent = pr.file;
+      codeLang.textContent = pr.lang === 'cs' ? 'C#' : 'TypeScript';
+      codePanel.setAttribute('aria-labelledby', 'principle-' + pr.id);
+      codeEl.innerHTML = pr.code.split('\n').map(function(line, n){
+        return '<span class="cl" style="animation-delay:' + (prefersReduced ? 0 : n * 28) + 'ms">' + highlightLine(line, pr.lang) + '</span>';
+      }).join('');
+    }
+    principles.forEach(function(pr, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'principle';
+      b.id = 'principle-' + pr.id;
+      b.setAttribute('role', 'tab');
+      var t = document.createElement('span'); t.className = 'p-title'; t.textContent = pr.title;
+      var d = document.createElement('span'); d.className = 'p-blurb'; d.textContent = pr.blurb;
+      b.appendChild(t); b.appendChild(d);
+      b.addEventListener('click', function(){ selectPrinciple(i); });
+      b.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); selectPrinciple(i + 1, true); }
+        else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); selectPrinciple(i - 1, true); }
+        else if(e.key === 'Home'){ e.preventDefault(); selectPrinciple(0, true); }
+        else if(e.key === 'End'){ e.preventDefault(); selectPrinciple(principles.length - 1, true); }
+      });
+      principlesEl.appendChild(b);
+      principleBtns.push(b);
+    });
+    selectPrinciple(0);
+
+    var codeCopyBtn = document.getElementById('codeCopy');
+    codeCopyBtn.addEventListener('click', function(){
+      var text = principles[activePrinciple].code;
+      function done(){ showToast('Code copied'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+    });
+
+    principles.forEach(function(pr, i){
+      commands.push({label:'Show code sample: ' + pr.title, group:'Code', keys:'how i build approach example ' + pr.file, run:function(){
+        goSection('approach');
+        selectPrinciple(i);
+      }});
+    });
+    commands.push({label:'Save r\u00e9sum\u00e9 as PDF (print)', group:'Action', keys:'resume cv download pdf print', run:function(){ window.print(); }});
+
+    // ---------- Live demo preview modal ----------
+    var pv = document.getElementById('preview');
+    var pvFrame = document.getElementById('previewFrame');
+    var pvTitle = document.getElementById('previewTitle');
+    var pvOpen = document.getElementById('previewOpen');
+    var pvClose = document.getElementById('previewClose');
+    var pvLast = null;
+    function openPreview(src, title){
+      closeMenu();
+      pvLast = document.activeElement;
+      pvTitle.textContent = title;
+      pvOpen.href = src;
+      pvFrame.title = title + ' \u2014 live demo preview';
+      pvFrame.src = src;
+      pv.hidden = false;
+      document.body.style.overflow = 'hidden';
+      pvClose.focus();
+    }
+    function closePreview(){
+      if(pv.hidden) return;
+      pv.hidden = true;
+      pvFrame.src = 'about:blank';
+      document.body.style.overflow = '';
+      if(pvLast && pvLast.focus) pvLast.focus({preventScroll:true});
+    }
+    document.querySelectorAll('.p-preview').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var card = btn.closest('.project-card');
+        openPreview(btn.dataset.src, card.querySelector('h3').textContent.trim());
+      });
+    });
+    pvClose.addEventListener('click', closePreview);
+    pv.addEventListener('mousedown', function(e){ if(e.target === pv) closePreview(); });
+    pv.addEventListener('keydown', function(e){
+      if(e.key !== 'Tab') return;
+      var order = [pvOpen, pvClose, pvFrame];
+      var idx = order.indexOf(document.activeElement);
+      if(e.shiftKey && idx <= 0){ e.preventDefault(); order[order.length - 1].focus(); }
+      else if(!e.shiftKey && idx === order.length - 1){ e.preventDefault(); order[0].focus(); }
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pv.hidden) closePreview(); });
+
+    // ---------- A hello for anyone reading the console ----------
+    if(window.console && console.log){
+      console.log('%cKarl Louie Tuazon', 'font:600 16px sans-serif;');
+      console.log('Looking under the hood? Say hello: ' + EMAIL);
+    }
   })();
 </script>
 </body>
